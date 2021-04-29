@@ -1,4 +1,4 @@
-# WN - #1
+# Weekly Mingle 1
 
 ## DEPT
 <img src="img/weeklymingle-1/dept-1.JPG" />

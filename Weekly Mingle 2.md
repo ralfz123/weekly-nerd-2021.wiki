@@ -1,4 +1,4 @@
-# WN - #1
+# Weekly Mingle 2
 
 ## BuildInAmsterdam
 <img src="img/weeklymingle-2/buildinamsterdam.JPG" />
