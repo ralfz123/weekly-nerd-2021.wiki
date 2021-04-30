@@ -1,13 +1,8 @@
 # Weekly Mingle 3
 
-## Lifely
-<img src="img/weeklymingle-3/lifely.JPG" />
-
-### Highlights
-- lorem
-
 ## MiraBeau
-<img src="img/weeklymingle-3/mirabeau.JPG" />
+<img src="img/weeklymingle-3/v1.JPG" />
+<img src="img/weeklymingle-3/v2.JPG" />
 
 ### Highlights
-- lorem
+<img src="img/weeklymingle-3/flow.PNG" width="500px" />
