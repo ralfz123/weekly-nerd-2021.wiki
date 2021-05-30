@@ -1,5 +1,4 @@
 # Q: Racism, accessibility and team diversity
-`
 You have learned how to create accessible websites. An important starting point for a digital designer is to ensure that a website can be used by everyone. Yet many development companies themselves are not 'inclusive'. The tech industry also largely consists of the same types of people and then tests their websites against the same types, resulting in stereotyping, prejudice and biased outcomes. Do you recognize this as a problem? Should this change? What kind of team would you like to see yourself working in? Read the article On racism and sexism in branding, user interface, and tech and the project Working towards a more inclusive design scene in The Netherlands and use this to answer the question.
 
 
