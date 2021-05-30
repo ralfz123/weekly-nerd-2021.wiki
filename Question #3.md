@@ -7,18 +7,16 @@ In the different courses you have taken, techniques and methods have been discus
 ## Web App From Scratch
 >[_Related project_](https://github.com/ralfz123/CATCH-YOUR-LAUGH)
 
+Before starting this course I didn't know how parameters worked. I didn't know what they did or what they were useful for. When I started building my own app and had to figure out how to fetch data from an API for the first time, I got the hang of this. Of course I had to fetch data from the API through a function. Then I needed that data to filter the data and then render that data for the client in the browser. You can't always write a function inside a function for that. That's not DRY, you're creating the waterfall effect and it's not good for your _codeflow_ either.
 
-TRANSLATE :fire: :fire: :fire: 
+Incidentally, I learned asynchronous programming. I never understood it well at first, but the moment you retrieve data from an API you have to do it asynchronous, because you have to wait for it. So I applied this with `async await`.
 
-Voordat ik aan deze cursus begon, wist ik niet hoe parameters werkten. Ik wist niet wat ze deden en waar ze handig voor waren. Toen ik mijn eigen app ging bouwen en voor het eerst zelf moest uitvogelen hoe ik data van een API moest fetchen heb ik dit goed onder de knie gekregen. Ik moest natuurlijk data ophalen uit de API door middel van een functie. Vervolgens had ik die data nodig voor het filteren van de data en daarna die data renderen voor de client in de browser. Daarvoor kan je niet steeds een functie in een functie schrijven. Dat is niet DRY, je creeërt het waterfall effect en het is ook niet goed voor je _codeflow_.
+In addition, I also applied ES6 modules. I always wanted to have my code neatly organized and clear. However, I believe that this is not possible without modules, or you must have very little JavaScript code. The solution for this is ES6 modules. With the advent of ES6 modules you can split your code into different code files, but you can import the variables and functions into any code file. After implementing this, my code was a lot clearer than before. The 1000 lines of code are split into 8 files, each with its own filename, making it easy to structure.
 
-Overigens heb ik leren asynchronous programmeren. Ik snapte het eerst nooit lekker, maar op het moment dat je data ophaalt uit een API moet je het wel asynchronous doen, omdat je erop moet wachten. Dit heb ik dus toegepast met `async await`.
+I also got to know a nice library called Routie, which makes it very easy to implement a powerful hash router for relatively small apps.
 
-Bovendien heb ik ook ES6 modules toegepast. Ik wilde altijd zo graag mijn code netjes op orde hebben en overzichtelijk krijgen. Echter geloof ik erin dat dit niet kan zonder modules, of je moet heel weinig JavaScript code hebben. Dé oplossing hiervoor zijn ES6 modules. Met de komst van ES6 modules kun je je code opsplitsen in verschillende code files, maar de variabelen en functies kun je wel in elk code file importeren. Na de implementatie hiervan was mijn code een stuk overzichtelijker dan eerst. De 1000 lines aan code zijn opgesplitst in 8 files met iedere zijn eigen filename waardoor het goed te structuren is.
-
-Ook heb ik een mooie library leren kennen genaamd Routie, waardoor je heel gemakkelijk een krachtige hash-router kan implementeren voor relatief kleine apps.
-
-Folder structure img
+Folder structure
+<img src="img/weeklymingle-3/folderstructure-wafs.png" width="300px" />
 
 
 ## CSS to the Rescue
@@ -107,43 +105,8 @@ I learned to make rooms where users can join, a chat box and message alerts to s
 
 ## Human Centered Design
 >[_Related project_](https://github.com/ralfz123/human-centered-design-2021)
-Meer design vak, maar super gaaf om iets tailor  made te maken en wekellijks te testen met een gecodeerd prototype.
+
 
 This course was at the beginning a lot of work to figure out what was the purpose of it, because every student has another use case. I had to solve the problem with Closed Captions that Darice was experiencing on that moment. This was actually more of a tailord made design course than a technical course, because you have to design different things that Darice would like. To test this and make a prototype of it, it had to be coded. I learned to work with webVTT (Closed Caption implementation by webVTT API) and how to make something for a user that is physically disabled. Darice was deaf, but she is a frontend developer, so she knows a lot about all techniques and accessibility.
 
 Every week we tested our more and more finetuned prototypes with Darice. I learned that I have to listen to what the user asks of me, but also to _not_ follow the guidelines and make some things I won't ever make before.
-
-
-<!-- lijst:  
-- tailor made
-- 1 persoon gericht
-- accsilbitly feature bouwen voor een expert in het vak -->
-
-
-<!-- *********************
-Web app from Scratch
-While making the assignment of WAFS, I thought to myself why are we doing it like this and why is my API key public, everyone can steal my key now and making new requests over and over which can cause to rate limit. I've learned within this course that splitting your code is the best way to write code if your code is bigger and bigger, recalling some functions that you've written earlier (re-usable). Also, I've learned something new about a hash router that I've never heard of earlier, this is quite powerful for smaller apps to use!
-
-CSS to the rescue
-When I first started making website's, I was used a class or ID for everything that I wrote, with CSS to the rescue it has come clear that it is not necessary to do this, within this course it was the goal to not using any classes or id's so sometimes you will have weird declarations that you've never used before such as:
-
-:nth-child(1)
-
-:last-of-type
-and much more, this gave me an insight of this was the best way to do it, or it was something to think about if you need classes or ids for everything. I've come to the conclusion that it could be handy if the section/div or w/e is scoped and not used in components, you can better style it with classes if you have to re-use that certain piece of code, it gives a better overview and everyone will understand what the CSS code does. If you are not using classes or id's it can be tricky to read the CSS code, also you will have not really an idea of where that section/div is placed within the DOM.
-
-Progressive web app
-Everything that we've learned is handy for PWA, PWA is actually almost the same that we've made before (WAFS) but this was serverside instead of clientside. The one thing that new for me was: the service worker, with this service worker I was able to make the website even work offline, with the power of browser caching I was able to cache the browser that the user visited, and re-open the cache when the user seemed to be offline. This is really powerful when you are creating websites where the internet connection is not that great or even not available.
-
-Browser Technologies
-Browser Technologies is one of the hardest courses in my opinion because you need to think differently than before. Thinking about what loop to use, what functions, and what operators to keep everything balanced for all browsers. Looking at what browser supports gave me a better overview of what a specific browser is capable of and how outdated it was. Also, Javascript is supported differently and CSS, and the writing fallback for CSS was something new for me, I had never thought of writing this in CSS because some old browsers were outdated. This was a good insight for me to write the CSS/javascript better as that most browsers can use it.
-
-Also supporting browsers with javascript disabled was a puzzle, sometimes it was difficult to make something that already worked with javascript without javascript, but eventually, it worked with and without javascript.
-
-Real-time-web
-Real-time-web was a cool course, I've learned a lot during this course, it began with a simple chat app. I thought that it was more difficult to make something like that, but it turned out that it was actually pretty simple to make something like that, now that I know the basics of sockets this might come in handy for later when I am creating an app for my self with for example a chat page, where you can chat with people in different rooms, etc.
-
-human-centered design
-I think the guest lecture of Johan Huijkman was one of the best lectures I've had for a couple of reasons: I thought that checking boxes for web accessibility was the best that you could do for people who have problems navigating through the web, but Johan told us that even if you check all the accessibility boxes your website is still not accessible for everyone.
-
-This has come clear when I was testing with Marijn that the best solutions for accessibility are still not enough for someone with a 'handicap' -->
