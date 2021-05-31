@@ -97,6 +97,7 @@ Je zult dan dit commando moeten uitvoeren in je terminal en deze logt dan de err
 heroku logs --tail
 ```
 
+Trouwens, als je hier echt niet uitkomt, kun je altijd nog naar de site van Heroku om de server-logs en de client-logs te bekijken. Dit is erg inzichtelijk gemaakt en hierdoor snap je een stuk beter hoe zo'n platform als Heroku werkt.
 
 
 ## Conclusie
