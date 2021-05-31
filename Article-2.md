@@ -2,6 +2,8 @@
 In dit artikel wil ik het hebben over de kracht van CSS. Tot op heden wist ik niet dat CSS zo krachtig is, dat je er zelfs in kunt programmeren. Ik zal je in dit artikelen meenemen naar de openbaringen die ik heb ondervonden met CSS.
 
 <img src="https://media3.giphy.com/media/13FrpeVH09Zrb2/200.gif" width=300px />
+
+
 [Bron](https://giphy.com/gifs/css-13FrpeVH09Zrb2)
 
 ## Programmeren
@@ -9,7 +11,7 @@ Hoewel iedere beginnende Front-end Developer weet dat CSS voor styling purposes 
 
 Ik zal je laten zien hoe dat er dan uit ziet:
 
-```
+```css
 :root {
   --backgroundPrimary: #f7f7f7;
   --backgroundSecondary: #000000
@@ -20,7 +22,8 @@ Ik zal je laten zien hoe dat er dan uit ziet:
 ```
 
 Een voorbeeld om te laten zien hoe dat dan aan het einde van je project eruit kan zien: [bron](https://github.com/ralfz123/css-to-the-rescue-2021/blob/master/styles/main.css)
-```
+
+```css
   :root{
   --color-white: #f0f0f5;
   --color-black: #1d1d21;
@@ -42,11 +45,12 @@ Een voorbeeld om te laten zien hoe dat dan aan het einde van je project eruit ka
   --font-header: 'Architects Daughter', cursive;
   --font-body: 'BioRhyme', serif;
   }
+
   ```
 
 Dit zijn globale variabelen. Je kan ze, net als bij JavaScript, op iedere plek in je code gebruiken. Dit helpt je app schoon te houden en dat je niet hele tijd opnieuw hoeft te kijken welke kleur ook alweer die ene `section` moet worden. Zo ziet het gebruik van een globale variabele er dan uit:
 
-```
+```css
 section {
     background-color: var(--backgroundPrimary)
     font-family: var(--font-headers)
@@ -64,10 +68,11 @@ Overigens kan je ook een stapje verdergaan. Bij programmeren denk ik meteen aan 
 ```
 En met deze globale variabelen wil je steeds bepaalde elementen stylen, maar wel zo dat ze steeds binnen je viewport blijven. Dan zou je kunnen rekenen met de `calc()` bijvoorbeeld op deze manier:
 
-```
+```css
 div{
     width: calc(var(--wholePercentage) * var(--defaultWidth))
 }
+
 ```
 Je kunt het zo gek niet bedenken, maar je kunt helemaal gek gaan met CSS programmeren. Zorg dus ervoor dat voordat je begint aan een project, je eerst goed gaat inventariseren wat het design is en hoe dat zich dan moet gaan verhouden in de browser. Maak op basis daarvan een lijstje met globale variabelen en functie berekeningen die goed van toepassing kunnen zijn binnen jouw applicatie.
 ## Animaties
@@ -76,7 +81,8 @@ Animaties. Je kan het zo gek niet bedenken, maar alle bewegingen, zowel eenmaal 
 <img src="img/weeklymingle-2/animation.gif" width=700px />
 
 De code die hiervoor nodig was, was dit: [bron](https://github.com/ralfz123/css-to-the-rescue-2021/blob/master/styles/main.css#L230-L324)
-```
+
+```css
 @keyframes tripToSpace {
   0% {
     transform: scale(0.5) rotate(0deg);
@@ -175,12 +181,12 @@ De code die hiervoor nodig was, was dit: [bron](https://github.com/ralfz123/css-
 ```
 Met animaties kan je dus heel ver gaan. Het is een aanrader om op internet rond te gaan zoeken voor CSS animatie challenges en dan proberen die animaties na te maken.
 
-## pseudo selectors
+## Selectors
 Komt het jou ook voor dat je wel eens classes of IDs gebruikt voor styling doeleinden? Ik heb dat namelijk wel gehad. Ik maakte voor elk HTML element een class aan en die ging ik dan stylen zodat mijn element mooi was gestyled. Hoewel het design super sick was in de browser, keek ik naar mijn CSS code en zag ik alleen maar classes en IDs staan. Toen kwam er tot mij door dat dit misschien niet helemaal de bedoeling was. Op het moment dat ik het vak CSS to the Rescue volgde bij de minor Web Design & Development, was het een vereiste om  bij de eindopdracht geen gebruik te maken van classes en IDs. Op het eerste gezicht leek mij dit onmogelijk, totdat ik hoorde van CSS Selectors. 
 
 Selectors zijn bepaalde stukjes code in CSS die door middel van de structuur te noemen je het juiste HTML element te pakken krijgt, waardoor je die kan stylen. Hiervoor heb je dus geen _onnodige_ classes of IDs nodig. Zo'n selector kan er zo uit zien:
 
-```
+```css
 body > header h1:hover ~ div:first-of-type div:nth-child(5) {
     /* some css rules */
 }
@@ -193,7 +199,7 @@ Hoewel dit super werkt, moet je wel letten op specificity. Dit is een principe d
 ## comments
 CSS code bestaat vaak maar uit een `.css` bestand. Dat bestand kan soms wel duizenden regels lang worden. Dan is het wel de noodzaak, vind ik, om daar overzicht in te brengen. Stel jouw app bestaat uit vier pagina's, zorg er dan voor dat je dat overzichtelijk terug laat komen in de css bestanden. Een manier om dit aan te pakken is het vermelden van comments. Net zoals bij JavaScript vermeld je in je css ook code comments. Dit kun je doen op een overzichtelijke manier om de delen van je pagina te vernoemen in elke comment, bijvoorbeeld zo:
 
-```
+```css
 /* *********************************************** */
 /*                     HEADER                      */
 /* *********************************************** */
@@ -215,6 +221,7 @@ body > main {
  color: white;
  border-radius: 10px;
 }
+
 ```
 
 Je kan hier oneindig veel in doen en ik houd ervan om op deze manier mijn css code te ordenen. Dat is fijn voor mijzelf als ik iets zoek, maar ook voor een andere developer.
