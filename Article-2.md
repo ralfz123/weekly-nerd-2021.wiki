@@ -1,3 +1,4 @@
+###### Ralf | 31 mei 2021
 # Power of CSS
 In dit artikel wil ik het hebben over de kracht van CSS. Tot op heden wist ik niet dat CSS zo krachtig is, dat je er zelfs in kunt programmeren. Ik zal je in dit artikelen meenemen naar de openbaringen die ik heb ondervonden met CSS.
 

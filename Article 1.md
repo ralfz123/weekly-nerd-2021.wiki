@@ -1,3 +1,4 @@
+###### Ralf | 31 mei 2021
 # Clientside vs Serverside rendering on the frontend (JS)
 Dit is een overeenkmst maar ook verschil tussen cs en ss erendering, but what is better? Or is there eigenlijk een better? Of zijn het two different things with each another approach? Ik zal in dit artikel mijn eigen mening over de verschillen en voordelen nadelen vertellen hierover.
 
@@ -20,3 +21,47 @@ img nodejs
 - Wat vind ik hiervan
 - Geen fieten opnomene als artikel, dats saai
 - Hoe denk ik er mee gaan te leven?
+
+<!-- # Datamanagement state: on the server vs database
+What is the purpose by a FD and it differs per use case. -->
+
+<!-- ------- 
+# Semantische HTML
+Semantiek is het principe dat mij vanaf jaar 1 aan de opleiding CMD interesse doet wekken. Ik ben een persoon die van overzicht houd en zich bij werk graag aan de regels/criteria houdt. Daarom vind ik het interessant om het te hebben over semantiek bij HTML.
+
+1.0 Why Semantic HTML?
+Michel Abdad edited this page on 30 Jun 2020 · 3 revisions
+image
+
+Semantic literally means the ‘meaning’ of words or certain symbols. Usually you can only understand something when you know the meaning of it, for example when fully reading a sentence you may understand it because you know the meaning of all the words in the sentence.
+
+Semantic HTML is not some sort of new version of HTML. It emphasizes on the name of an element matching the content of the same element. This results in HTML tags that have meaningful names relative to their content, if a stranger could read the names of your elements and understand what content they could have it means you’re implementing semantic HTML the right way.
+
+Some examples of semantic HTML tags:
+
+<article>
+<aside>
+<nav>
+<main>
+<section>
+Some examples of non-semantic HTML tags:
+
+<div>
+<span>
+As you may have noticed, the examples of semantic HTML elements clearly state the meaning of their tag, something that a
+
+doesn’t do. This doesn’t mean you’re not allowed to use
+tags, they can be useful in some cases and are very regularly used on the web. It does mean that it’s not best practice to be using
+tags everywhere when there are semantic tags that you could be using instead.
+But Why? 🤔
+There’s a lot of reasons why it’s handy to apply semantic HTML within your application, it’s true that in most cases you don’t need them for your application to function normally, but that doesn’t mean that they won’t make your life just a little easier.
+
+Some of these reasons include:
+
+Faster loading time: when the client only has to load HTML tags instead of a bunch of
+tags along with unnecessary class attributes it results in a faster loading time.
+Better accessibility: screenreaders and alternative browsers function a lot better when semantic HTML is applied, cause you they know the ‘meaning’ of tags.
+Better responsive design: much easier to apply responsive design for semantic HTML.
+Neater CSS: CSS is more organized when not having to define classes everywhere.
+Obviously neater HTML!!: the same goes for your HTML being more organized when there’s a clear difference and meaning to tags.
+-->
