@@ -2,8 +2,7 @@
 Honestly, I've read a lot about what an FD (Front-end Developer) is. I read about a UI designer, UI developer, Animation developer, "someone who works on the things users will see". And I know that the term FD is a term that has been misunderstood and used interchangeably. But what do I think a FD is specific? You will read that below.
 
 ## The role of user-thinking
-Een FD is in mijn ogen iemand die zich inleeft in de gebruiker en denkt en kijkt vanuit zijn/haar ogen. Bedenk daarom goed wat de wensen en verwachtingen van de gebruiker op dat moment op de website zijn. Je zult dus ook heel goed moeten nadenken over toegankelijkheid, Progressive Enhancement en gebruikerscontext. Allemaal zaken waar een FD mee te maken heeft. Een FD is dus niet alleen een jongen of meisje met een bril op en codeert tot de zon schijnt in de ochtend. Nee, ze moeten over veel gebruikersgerelateerde zaken nadenken en ermee omgaan.
-
+In my view, an FD is someone who empathizes with the user and thinks and sees from his/her eyes. Therefore, think carefully about the wishes and expectations of the user at that moment on the website. So you will also have to think very carefully about accessibility, Progressive Enhancement and user context. These are all things that an FD has to do with. So an FD is not just a boy or girl with glasses on and coding until the sun shines in the morning. No, they have to think about and deal with a lot of user-related issues.
 ## But what sort of things has a FD to deal with?
 Not only that, also he has to think about, what I've told, _accessibility_. But not only accessibility of users, also of browsers. Browser support is a thing not all FDs has experience with. It's important as FD to think about those things, because as we say it in Dutch "The client is king". The web is accessible for all users, so also your website too!
 

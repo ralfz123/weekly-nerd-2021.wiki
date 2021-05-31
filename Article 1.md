@@ -1,11 +1,17 @@
-# Clientside vs Serverside rendering/javascript on the frontend (JS)
-There is a overeenkmst maar ook verschil tussen cs en ss erendering, but what is better? Or is there eigenlijk een better? Of zijn het two different things with each another approach? 
+# Clientside vs Serverside rendering on the frontend (JS)
+Dit is een overeenkmst maar ook verschil tussen cs en ss erendering, but what is better? Or is there eigenlijk een better? Of zijn het two different things with each another approach? Ik zal in dit artikel mijn eigen mening over de verschillen en voordelen nadelen vertellen hierover.
 
 ## `Inital touch`
-This year I first touched ServerSide rendering. No I'm  joking, the _second_ time I work with serverside. Node.js is the server I worked with. A nice tool to make a serverside rendered application. But I ervaarde veel the question if there is clientside JS needed when you have a serverside application with serverside JS. I will try to give an answer of how I that experience.
+Dit jaar startte ik met het verkennen van SS (ServerSide) rendering. Nee, ik maak een grapje, dit is de tweede keer dat ik met SS rendering werk. Node.js is the server waar ik mee heb gewerkt. Het is een heldere omgeving waar je een SS rendered app van kan maken. Echter snapte ik niet helemaal wat SS was en wat dan ook het verschil was tussen SS en CS (ClientSide) rendering. 
 
+Ik stelde mijzelf dan ook vaak de vraag wanneer er dan CS rendering nodig was. En òf er wel CS rendering nodig was. Want ja, ik had toch een SS rendered app, dus waarom zou ik dan nog CS JavaScript toevoegen? Ik zal proberen in dit artikel mijn visie uit te leggen hierover
 ## Usecase
-Most simply answer I will give you; it depends on your use-case. I'll explain this by an example. Image you want to build an application
+Het meest simpele en logische uitleg wat ik jou kan geven is: het hangt af van je use-case. Je kan namleijk
+
+## Voordelen nadelen
+ -- SS levert al page, waarbij CS een blanke pagina geeft.
+
+## Waar is SS en CS sterk in
 
 img nodejs
 
