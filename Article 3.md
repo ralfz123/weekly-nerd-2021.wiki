@@ -106,13 +106,3 @@ Dat was het installatieproces van het deployen van jouw applicatie naar Heroku v
 
 ## Bronnen
 - [Heroku](www.heroku.com)
-
-
-
-
-
-
-
-
-
-

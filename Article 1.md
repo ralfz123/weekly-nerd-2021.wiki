@@ -7,20 +7,53 @@ Dit jaar startte ik met het verkennen van SS (ServerSide) rendering. Nee, ik maa
 
 Ik stelde mijzelf dan ook vaak de vraag wanneer er dan CS rendering nodig was. En òf er wel CS rendering nodig was. Want ja, ik had toch een SS rendered app, dus waarom zou ik dan nog CS JavaScript toevoegen? Ik zal proberen in dit artikel mijn visie uit te leggen hierover
 ## Usecase
-Het meest simpele en logische uitleg wat ik jou kan geven is: het hangt af van je use-case. Je kan namleijk
+Het meest simpele en logische uitleg wat ik jou kan geven is: het hangt af van je use-case. Je kan namelijk de user een wit scherm willen geven voordat de app geladen is of je geeft de user een scherm dat al is geladen, maar waarna na een paar tellen de data erin wordt gerenderd.
 
 ## Voordelen nadelen
- -- SS levert al page, waarbij CS een blanke pagina geeft.
+### ServerSide
+
+✅
+- Levert bij initial pageload een pagina, met data dat paar tellen later wordt gerenderd
+- Zorgt ervoor dat de user zijn/haar computer niet wordt aangetast tijdens het fetchen van API data, omdat dit op de server wordt gedaan
+
+
+❌
+
+### ClientSide
+❌
+ - Geeft lege witte pagina bij initial pageload
 
 ## Waar is SS en CS sterk in
 
-img nodejs
+## Wat is de perfecte combinatie
+
+## Heb je clientside rendering nodig nog
+ja met rtw, sockets.
+
+
+## Server features, wat je niet hebt bij een cs rendered app
+<img src=https://www.true.nl/wp-content/uploads/2015/05/Node-js.png width=200px />
+
+meer mogelijkheden
+- api data fetch
+- connectie db
+- de user meer met rust laten, wachten tot user ietsopvraagt, dan pas iets doen en dat iets teruggeven
 
 - Nodejs (SS) is backend, or also frontend. Serverside = backendd (req,res) and data bewerkng  || vanilla JS from user input or what client sees  = CS rendering.
 
 - Wat vind ik hiervan
 - Geen fieten opnomene als artikel, dats saai
-- Hoe denk ik er mee gaan te leven?
+- Hoe denk ik er mee gaan te leven? Zou het in toekomst zo worden gebruikt of anders?
+
+## Conclusie
+Gebruik voor hele kleine apps gewoon cs render edapp. Voor wat grotere en als je iets wil bijhouden op de server een nodejs server. Daar kan je altijd dan nog bepalen of je cs render nodig hebt of dat je het gewoon over laat aan de templating render vanuit de server.
+
+
+
+
+
+
+
 
 <!-- # Datamanagement state: on the server vs database
 What is the purpose by a FD and it differs per use case. -->

@@ -25,7 +25,7 @@ Ik zal je laten zien hoe dat er dan uit ziet:
 Een voorbeeld om te laten zien hoe dat dan aan het einde van je project eruit kan zien: [bron](https://github.com/ralfz123/css-to-the-rescue-2021/blob/master/styles/main.css)
 
 ```css
-  :root{
+:root {
   --color-white: #f0f0f5;
   --color-black: #1d1d21;
   --color-black-light: #202026;
@@ -62,7 +62,7 @@ section {
 Overigens kan je ook een stapje verdergaan. Bij programmeren denk ik meteen aan vermenigvuldigen en optellen. Dit kan namelijk ook met CSS! Hoewel ik hier niet erg veel ervaring mee heb, kan ik het je wel laten zien. Stel, je wilt je website super responsive maken en daarvoor wil je gebruik maken van de [`calc()`](https://developer.mozilla.org/en-US/docs/Web/CSS/calc()) functie in CSS. Dit is een functie binnen CSS die jou de mogelijkheid geeft om te rekenen. Je hebt een aantal globale variabelen gemaakt met bepaalde breedtes. Laten we eens even kijken:
 
 ```
-:root{
+:root {
     --defaultWidth: 50px;
     --wholePercentage: 100%
 }
@@ -70,7 +70,7 @@ Overigens kan je ook een stapje verdergaan. Bij programmeren denk ik meteen aan 
 En met deze globale variabelen wil je steeds bepaalde elementen stylen, maar wel zo dat ze steeds binnen je viewport blijven. Dan zou je kunnen rekenen met de `calc()` bijvoorbeeld op deze manier:
 
 ```css
-div{
+div {
     width: calc(var(--wholePercentage) * var(--defaultWidth))
 }
 
@@ -81,7 +81,7 @@ Animaties. Je kan het zo gek niet bedenken, maar alle bewegingen, zowel eenmaal 
 
 <img src="img/weeklymingle-2/animation.gif" width=700px />
 
-De code die hiervoor nodig was, was dit: [bron](https://github.com/ralfz123/css-to-the-rescue-2021/blob/master/styles/main.css#L230-L324)
+De code die hiervoor is gebruikt, staat [hier](https://github.com/ralfz123/css-to-the-rescue-2021/blob/master/styles/main.css#L230-L324)
 
 ```css
 @keyframes tripToSpace {
@@ -197,7 +197,7 @@ body > header h1:hover ~ div:first-of-type div:nth-child(5) {
 Hoewel dit super werkt, moet je wel letten op specificity. Dit is een principe die gaat over hoe element genest zijn en hoe je dat dus noemt in de CSS. Dit kan namelijk soms tegen je zin in werken, dus wees altijd alert op hoe je je CSS opschrijft.
 
 
-## comments
+## Overzichtelijkheid
 CSS code bestaat vaak maar uit een `.css` bestand. Dat bestand kan soms wel duizenden regels lang worden. Dan is het wel de noodzaak, vind ik, om daar overzicht in te brengen. Stel jouw app bestaat uit vier pagina's, zorg er dan voor dat je dat overzichtelijk terug laat komen in de css bestanden. Een manier om dit aan te pakken is het vermelden van comments. Net zoals bij JavaScript vermeld je in je css ook code comments. Dit kun je doen op een overzichtelijke manier om de delen van je pagina te vernoemen in elke comment, bijvoorbeeld zo:
 
 ```css
