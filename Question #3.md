@@ -1,4 +1,4 @@
-# Q: Wat viel op en/of wat heb je geleerd/openbaring?
+# Q: What stood out and/or what did you learn/revelation?
 Question to be answered
 You have been knocking on code 24/7 for 3 months now. Hopefully, you have learned a lot, you have been challenged regularly, you know (even better) where your limits are and how you can and want to develop further as a "frontender". Or not ...
 
@@ -29,8 +29,6 @@ Also global variables was new for me. You declare for example color codes, font 
 Style sheets like darkmode, print stylesheets were also new for me, but are an excellent thing that can improve the UX a lot! I worked for the first time with `prefers-color-scheme`, so my app listens to de system settings for light or dark mode and it activates the light or dark mode.
 
 Animations and transition can make an app really cool and smooth. So `@keyframes` is the thing I really enjoyed this course in combation with `filter:skew()`.
-
-(- programmeren)
 
 ## Progressive Web Apps
 >[_Related project_](https://github.com/ralfz123/CATCH-YOUR-LAUGH--PWA)

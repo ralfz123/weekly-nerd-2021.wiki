@@ -14,10 +14,15 @@ Het meest simpele en logische uitleg wat ik jou kan geven is: het hangt af van j
 
 ✅
 - Levert bij initial pageload een pagina, met data dat paar tellen later wordt gerenderd
-- Zorgt ervoor dat de user zijn/haar computer niet wordt aangetast tijdens het fetchen van API data, omdat dit op de server wordt gedaan
+- Zorgt ervoor dat de user zijn/haar computer niet wordt aangetast tijdens het fetchen van API data, omdat dit op de server wordt gedaan.
+- Je kunt veel makkelijker data bijhouden.
 
 
 ❌
+- Je hebt kennis nodig van hoe servers werken
+- Je moet connectie hebben met de Front-end
+- Voor database purposes moet j een database connectie hebben en .env files hebben
+
 
 ### ClientSide
 ❌
@@ -26,13 +31,14 @@ Het meest simpele en logische uitleg wat ik jou kan geven is: het hangt af van j
 ## Waar is SS en CS sterk in
 
 ## Wat is de perfecte combinatie
+Persoonlijk vind ik de combinatie Node.js en Progressive Web App de perfecte combinatie. Waarom? Omdatje er eigenlijka alles in hebt. Service worker, manifest.json en natuurlijk de server. Vanuit de server kan je data van een API halen en die renderen in de bijvoorbeeld `.ejs` of `.pug` template. Hiervoor heb je dus geen clientside JavaScript voor nodig. Wèl kan je de applicatie Realtime maken waardoor je sockets nodig hebt. Een handige tool waarmee ik gewerkt hebis [socket.io](). Hiermee kun je bepaalde events zowel vanuit server naar client als andersom sturen. Hier heb je dus CS rendering ipv SS rendering. Voor sockets is dit dus de makkelijke optie.
 
 ## Heb je clientside rendering nodig nog
-ja met rtw, sockets.
+Ja, je hebt cs js nodig op het moment dat je een realtime applicatie wilt maken. Dan gebruik je ipv POST request emit events die heen en weer schieten tussen client en server. Natuurlijk kan je cs js ook nodig hebben als je iets extra's wil toevoegen aan je app. Denk hierbij aan een loader bijvoorbeeld. Dat heb ik gedaan met client side javascript.
 
 
 ## Server features, wat je niet hebt bij een cs rendered app
-<img src=https://www.true.nl/wp-content/uploads/2015/05/Node-js.png width=200px />
+<img src="https://www.true.nl/wp-content/uploads/2015/05/Node-js.png" width=200px />
 
 meer mogelijkheden
 - api data fetch
