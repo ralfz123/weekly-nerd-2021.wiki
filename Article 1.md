@@ -15,7 +15,7 @@ Het meest simpele en logische uitleg wat ik jou kan geven is: het hangt af van j
 ✅
 - Levert bij initial pageload een pagina, met data dat paar tellen later wordt gerenderd
 - Zorgt ervoor dat de user zijn/haar computer niet wordt aangetast tijdens het fetchen van API data, omdat dit op de server wordt gedaan.
-- Je kunt veel makkelijker data bijhouden.
+- Je kunt veel makkelijker data bijhouden. ( [link anchor]())
 
 
 ❌
@@ -50,6 +50,12 @@ meer mogelijkheden
 - Wat vind ik hiervan
 - Geen fieten opnomene als artikel, dats saai
 - Hoe denk ik er mee gaan te leven? Zou het in toekomst zo worden gebruikt of anders?
+
+Server data management
+Er zijn 3 keuzes:
+- Server --> json File of array/Obj
+- Database
+- Cookies
 
 ## Conclusie
 Gebruik voor hele kleine apps gewoon cs render edapp. Voor wat grotere en als je iets wil bijhouden op de server een nodejs server. Daar kan je altijd dan nog bepalen of je cs render nodig hebt of dat je het gewoon over laat aan de templating render vanuit de server.
