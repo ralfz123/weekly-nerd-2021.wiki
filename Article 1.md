@@ -30,22 +30,70 @@ Het meest simpele en logische uitleg wat ik jou kan geven is: het hangt af van j
 
 ## Waar is SS en CS sterk in
 
+- CODE RTW SOCKETS CS LATEN ZIEN
+|| vanilla JS from user input or what client sees  = CS rendering--> rtw sockets
+
+- CODE PWA LATEN ZIEN TEMPLATING
+
 ## Wat is de perfecte combinatie
 Persoonlijk vind ik de combinatie Node.js en Progressive Web App de perfecte combinatie. Waarom? Omdatje er eigenlijka alles in hebt. Service worker, manifest.json en natuurlijk de server. Vanuit de server kan je data van een API halen en die renderen in de bijvoorbeeld `.ejs` of `.pug` template. Hiervoor heb je dus geen clientside JavaScript voor nodig. Wèl kan je de applicatie Realtime maken waardoor je sockets nodig hebt. Een handige tool waarmee ik gewerkt hebis [socket.io](). Hiermee kun je bepaalde events zowel vanuit server naar client als andersom sturen. Hier heb je dus CS rendering ipv SS rendering. Voor sockets is dit dus de makkelijke optie.
 
 ## Heb je clientside rendering nodig nog
-Ja, je hebt cs js nodig op het moment dat je een realtime applicatie wilt maken. Dan gebruik je ipv POST request emit events die heen en weer schieten tussen client en server. Natuurlijk kan je cs js ook nodig hebben als je iets extra's wil toevoegen aan je app. Denk hierbij aan een loader bijvoorbeeld. Dat heb ik gedaan met client side javascript.
+Ja, je hebt cs js nodig op het moment dat je een realtime applicatie wilt maken. Dan gebruik je ipv POST request emit events die heen en weer schieten tussen client en server. Natuurlijk kan je cs js ook nodig hebben als je iets extra's wil toevoegen aan je app. Denk hierbij aan een loader state bijvoorbeeld. Dat heb ik namelijk gedaan met client side javascript.
 
 
 ## Server features, wat je niet hebt bij een cs rendered app
-<img src="https://www.true.nl/wp-content/uploads/2015/05/Node-js.png" width=200px />
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Node.js_logo_2015.svg" width=200px />
 
-meer mogelijkheden
-- api data fetch
-- connectie db
-- de user meer met rust laten, wachten tot user ietsopvraagt, dan pas iets doen en dat iets teruggeven
+[Bron](https://commons.wikimedia.org/wiki/File:Node.js_logo_2015.svg)
 
-- Nodejs (SS) is backend, or also frontend. Serverside = backendd (req,res) and data bewerkng  || vanilla JS from user input or what client sees  = CS rendering.
+Meer mogelijkheden
+- Je kan op de server fetches uitbrengen naar een data API. Dit gaat 'ten koste' van het werkgeheugen van de server, niet van het werkgeheugen van de client. Ook kan je op de server deze data bewerken (filteren) voordat je ermee aan de slag gaat.  Denk hierbij aan het gebruik maken van de Higher Order Functions _map_, _filter_ en _reduce_.
+- Je kan een connectie met een db hebben
+- Je kan de user meer met rust laten, zodat hij/zij alleen hoeft te wachten hij/zij iets opvraagt, dan pas iets doen en dat iets teruggeven.
+
+De server die ik nu vaak gebruik en waar ik ook geode ervaring, nu al, mee heb is NodeJS server. In principe is dit een backend functionaliteit, omdat het werkt met requests en responses. Bovendien zijn de resources over wanneer je vragen hebt met plain JS en een server, dan wordt er 9 van 10 keer gebruik gemaakt van de NodeJS server. Bij de NodeJS server, maak ik ook vaak gebruik van het Express server framework. Dit is een mooie implementatie waardoor je je app beter en goed kan structureren.
+
+
+Hieronder is een afbeelding die deze werking heel mooi uitlegt:
+<img src="https://i.stack.imgur.com/7o8ED.png" width=500px />
+
+[Bron](https://stackoverflow.com/questions/29446462/nodejs-how-to-update-client-after-external-program-has-returned)
+
+Wat hier erg mooi aan is, is dat je ook een templating kan gebruiken om de data te renderen in een template. Templating is niets meer dan het renderen van data in een template (html file) waardoor je dus de 'html elements' dynamisch maakt. Zo kun je bijvoorbeeld data van een voetbalwedstrijd in een template renderen. Deze data kan steeds worden geupdate in de API, en daardoor update hij ook automatisch in je template. Ook kan je de views, hoe dus de templates worden genoemd, opslitsen in delen. Dus de head en footer kan je eruit halen en los in een aparte file zetten. Dan laad je deze file in in je pagine template en hierdoor heb je dus een dynamische app waardoor je niet sommige code opnieuw hoeft te schrijven. Dit werkt heel erg mee aan het DRY principe (_**D**on't **R**epeat **Y**ourself_).
+De templating engine die ik vaak gebruik is [`.ejs`](https://ejs.co/), omdat ik vind dat ejs een fijne manier van werken heeft. Er zijn ook andere templating engines zoals pug en mustache. Iedere templating engine heeft weer zijn eigen manier van werken, maar uiteindelijk komt het allemaal op hetzelfde neer.
+
+Hieronder is een voorbeeld van templating uit een project van mij ([link](https://github.com/ralfz123/CATCH-YOUR-LAUGH--PWA)) waarbij ik een array die op de server staat render in deze template.
+
+```js
+<ol>
+    <% if(favouritesArray.length > 0){ %> <%
+    favouritesArray.forEach(({cat, setup, punchline, id}) => { %>
+    <li>
+    <img src="<%= cat %>" alt="" />
+    <div>
+        <p><%= setup %></p>
+        <p><%= punchline %></p>
+    </div>
+    <div>
+        <a href="/favourites/<%- id %>" class="checkBtn"></a>
+        <form action="/favourites" method="POST">
+        <input type="hidden" value="<%- cat%>" name="cat" />
+        <input type="hidden" value="<%- setup%>" name="setup" />
+        <input type="hidden" value="<%- punchline%>" name="punchline" />
+        <input type="hidden" value="<%- id%>" name="id" />
+        <button class="deleteBtn" type="submit"></button>
+        </form>
+    </div>
+    </li>
+    <% }) %> <% }else{ %>
+    <p>No favourite combo's yet 🙁</p>
+    <% }%>
+</ol>
+```
+
+
+[Bron])https://github.com/ralfz123/CATCH-YOUR-LAUGH--PWA/blob/master/views/pages/favourites.ejs#L18-L42
 
 - Wat vind ik hiervan
 - Geen fieten opnomene als artikel, dats saai
