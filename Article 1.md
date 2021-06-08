@@ -1,6 +1,6 @@
 ###### Ralf | 31 mei 2021
 # Clientside vs Serverside rendering on the frontend (JS)
-Dit is een overeenkmst maar ook verschil tussen cs en ss erendering, but what is better? Or is there eigenlijk een better? Of zijn het two different things with each another approach? Ik zal in dit artikel mijn eigen mening over de verschillen en voordelen nadelen vertellen hierover.
+Dit is een overeenkmst maar ook verschil tussen CS en SS rendering, but what is better? Or is there eigenlijk een better? Of zijn het two different things with each another approach? Ik zal in dit artikel mijn eigen mening over de verschillen en voordelen nadelen vertellen hierover.
 
 ## Eerste aanraking
 Dit jaar startte ik voor het eerst met het verkennen van SS (ServerSide) rendering. Nee, ik maak een grapje, dit is de tweede keer dat ik met SS rendering werk. Node.js is the server waar ik mee heb gewerkt. Het is een heldere omgeving waar je een SS rendered app van kan maken. Echter snapte ik niet helemaal wat SS was en wat dan ook het verschil was tussen SS en CS (ClientSide) rendering. 
@@ -15,7 +15,7 @@ Het meest simpele en logische uitleg wat ik jou kan geven is: **_het hangt af va
 
 ✅  Zorgt ervoor dat de user zijn/haar computer niet wordt aangetast tijdens het fetchen van API data, omdat dit op de server wordt gedaan.
 
-✅  Je kunt veel makkelijker data bijhouden. ( Zie [Server | Data Management](#Server-|-Data-Management))   
+✅  Je kunt veel makkelijker data bijhouden. ( Zie [Server | Data Management](#https://github.com/ralfz123/weekly-nerd-2021/wiki/Article-1#server--data-management))   
 
 ❌  Je hebt kennis nodig van hoe servers werken.
 
@@ -39,27 +39,29 @@ Het meest simpele en logische uitleg wat ik jou kan geven is: **_het hangt af va
 
 ## Sterke kant | ServerSide
 
-Meer mogelijkheden
-- Je kan op de server fetches uitbrengen naar een data API. Dit gaat 'ten koste' van het werkgeheugen van de server, niet van het werkgeheugen van de client. Ook kan je op de server deze data bewerken (filteren) voordat je ermee aan de slag gaat.  Denk hierbij aan het gebruik maken van de Higher Order Functions _map_, _filter_ en _reduce_.
-- Je kan een connectie met een db hebben
+De server heeft wat mooie opties, zoals:
+- Je kan op de server fetches uitbrengen naar een data API. Dit gaat 'ten koste' van het werkgeheugen van de server, niet van het werkgeheugen van de client. Ook kan je op de server deze data bewerken (filteren) voordat je ermee aan de slag gaat.  Denk hierbij aan het gebruik maken van de [Higher Order Functions](https://www.codecademy.com/learn/game-dev-learn-javascript-higher-order-functions-and-iterators/modules/game-dev-learn-javascript-iterators/cheatsheet) [_map_](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map?retiredLocale=nl), [_filter_](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter?retiredLocale=nl) en [_reduce_](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Reduce).
+- Je kan een connectie met een database hebben
 - Je kan de user meer met rust laten, zodat hij/zij alleen hoeft te wachten hij/zij iets opvraagt, dan pas iets doen en dat iets teruggeven.
 
-De server die ik nu vaak gebruik en waar ik ook geode ervaring, nu al, mee heb is NodeJS server. In principe is dit een backend functionaliteit, omdat het werkt met requests en responses. Bovendien zijn de resources over wanneer je vragen hebt met plain JS en een server, dan wordt er 9 van 10 keer gebruik gemaakt van de NodeJS server. Bij de NodeJS server, maak ik ook vaak gebruik van het Express server framework. Dit is een mooie implementatie waardoor je je app beter en goed kan structureren.
+De server die ik nu vaak gebruik en waar ik ook goede ervaring, nu al, mee heb is [NodeJS](https://nodejs.org/en/about/) server. In principe is dit een backend functionaliteit, omdat het werkt met requests en responses. Bovendien zijn de resources over plain JS en een server waar meestal dan wel 9 van 10 keer gebruik wordt gemaakt van de NodeJS server. Bij de NodeJS server, maak ik ook vaak gebruik van het Express server framework. Dit is een mooie implementatie waardoor je je app beter kan structureren en je server werkt overzichtelijker met de `app.use(cors())` afkortingen bijvoorbeeld.
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Node.js_logo_2015.svg" width=250px />
+<div style=float:right;>
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Node.js_logo_2015.svg" width=250px  />
 
 [Bron](https://commons.wikimedia.org/wiki/File:Node.js_logo_2015.svg)
+</div>
 
-Hieronder is een afbeelding die deze werking heel mooi uitlegt:
-<img src="https://i.stack.imgur.com/7o8ED.png" width=500px />
+Hieronder is een goede illustratie die de werking tussen NodeJS, Express, browser, user en de database goed uitlegt:
+<img src="https://i.stack.imgur.com/7o8ED.png" width=600px />
 
 [Bron](https://stackoverflow.com/questions/29446462/nodejs-how-to-update-client-after-external-program-has-returned)
-### templating engine
+### Templating Engine
 
 Wat aan het nodejs schema afbeelding hier erg mooi aan is, is dat je ook een templating kan gebruiken om de data te renderen in een template. Templating is niets meer dan het renderen van data in een template (html file) waardoor je dus de 'html elements' dynamisch maakt. Zo kun je bijvoorbeeld data van een voetbalwedstrijd in een template renderen. Deze data kan steeds worden geupdate in de API, en daardoor update hij ook automatisch in je template. Ook kan je de views, hoe dus de templates worden genoemd, opslitsen in delen. Dus de head en footer kan je eruit halen en los in een aparte file zetten. Dan laad je deze file in in je pagine template en hierdoor heb je dus een dynamische app waardoor je niet sommige code opnieuw hoeft te schrijven. Dit werkt heel erg mee aan het DRY principe (_**D**on't **R**epeat **Y**ourself_).
 De templating engine die ik vaak gebruik is [`.ejs`](https://ejs.co/), omdat ik vind dat ejs een fijne manier van werken heeft. Er zijn ook andere templating engines zoals pug en mustache. Iedere templating engine heeft weer zijn eigen manier van werken, maar uiteindelijk komt het allemaal op hetzelfde neer.
 
-Hieronder is een voorbeeld van templating uit een project van mij ([link](https://github.com/ralfz123/CATCH-YOUR-LAUGH--PWA)) waarbij ik een array die op de server staat render in deze template. Het is vrij eenvoudig om dit toe te passen en het werkt, als je het mij vraagt, erg logisch en zoals verwacht.
+Hieronder is een voorbeeld van templating uit een project van mij ( [_Link project_](https://github.com/ralfz123/CATCH-YOUR-LAUGH--PWA) ) waarbij ik een array die op de server staat render in deze template. Het is vrij eenvoudig om dit toe te passen en het werkt, als je het mij vraagt, erg logisch en zoals verwacht.
 
 ```js
 <ol>
@@ -89,12 +91,14 @@ Hieronder is een voorbeeld van templating uit een project van mij ([link](https:
 ```
 
 
-[Bron](https://github.com/ralfz123/CATCH-YOUR-LAUGH--PWA/blob/master/views/pages/favourites.ejs#L18-L42)
+[Bron code](https://github.com/ralfz123/CATCH-YOUR-LAUGH--PWA/blob/master/views/pages/favourites.ejs#L18-L42)
 
 ## Sterke kant | ClientSide
 ### Sockets
 
-Aan de andere kant, op het moment dat je gebruik wilt maken van bijvoorbeeld sockets, kun je dit eigenlijk niet realiseren met templating engines (ss rendering). Omdat je bij sockets (realtime) gebruik maakt van events die tussen client en server heen en weer springen, en je ze vervolgens weer bij de client opvangt, maak je hier gebruik van cs rendering. Eerst selecteer je een element in de DOM en dan vul je dat element met de data die je uit het event van de server hebt ontvangen. Dit ziet er dan als volgt uit:
+Aan de andere kant, op het moment dat je gebruik wilt maken van bijvoorbeeld sockets, kun je dit eigenlijk niet realiseren met templating engines (SS rendering). Omdat je bij sockets (realtime) gebruik maakt van events die tussen client en server heen en weer springen, en je ze vervolgens weer bij de client opvangt, maak je hier gebruik van cs rendering. Eerst selecteer je een element in de DOM en dan vul je dat element met de data die je uit het event van de server hebt ontvangen. Dit ziet er dan als volgt uit:
+
+Uit een project ( [_link project_](https://github.com/ralfz123/real-time-web-2021) )
 
 ```js
 export function outputLikedRecipe({ preview }) {
@@ -117,17 +121,17 @@ export function outputLikedRecipe({ preview }) {
 }
 ```
  
-[Bron](https://github.com/ralfz123/real-time-web-2021/blob/main/public/js/render.js#L59-L76)
+[Bron code](https://github.com/ralfz123/real-time-web-2021/blob/main/public/js/render.js#L59-L76)
 
 ## De perfecte combinatie
 Persoonlijk vind ik de combinatie Node.js en Progressive Web App de perfecte combinatie. Waarom? Omdatje er eigenlijka alles in hebt. Service worker, manifest.json en natuurlijk de server. Vanuit de server kan je data van een API halen en die renderen in de bijvoorbeeld `.ejs` of `.pug` template. Hiervoor heb je dus geen clientside JavaScript voor nodig. Wèl kan je de applicatie Realtime maken waardoor je sockets nodig hebt. Een handige tool waarmee ik gewerkt hebis [socket.io](https://socket.io/). Hiermee kun je bepaalde events zowel vanuit server naar client als andersom sturen. Hier heb je dus CS rendering in plaats van SS rendering. Voor sockets is dit dus de makkelijke optie.
 
-## Is CS rendering dan nog nodig?
+### Is CS rendering dan nog nodig?
 Ja, je hebt CS JavaScript nodig op het moment dat je een realtime applicatie wilt maken. Dan gebruik je in plaats van POST request emit events die heen en weer schieten tussen client en server. Natuurlijk kan je cs js ook nodig hebben als je iets extra's wil toevoegen aan je app. Denk hierbij aan een loader state bijvoorbeeld. Dat heb ik namelijk gedaan met client side javascript.
 
-
 ## Server | Data Management
-Data bijhouden met de server. Dit zijn de 3 meest gebruikte methodes;
+Op de server kun je data bijhouden. Er zijn een aantal manieren hoe je dit kunt aanpakken. Hieronder leg ik de 3 meest gebruikte methodes uit:
+
 ### JSON bestand / Array / Object
 Op de server kan je een json bestand en een array of object bewaren. Dit heet dan een _globale_ variabele (array of object). Waarom zou je dit doen? Dit zou je kunnen doen, omdat je bijvoorbeeld iets kleins moet onthouden, zoals een `id` van een room of gebruiker. Of de liked items van een gebruiker. Dit is een vrij simpele manier van data management. Echter is dit alleen mooi wanneer je dus weinig data wilt bijhouden. Als dit meer dan hierboven genoemd wordt, zal je kunnen kijken naar cookies of een database.
 
@@ -154,17 +158,17 @@ Zo heb ik vaak genoeg gekozen voor de [MongoDB](https://www.mongodb.com/) databa
 
 
 ## Mening
-- Wat vind ik hiervan
+- Wat vind ik hiervan - data op server
 - Geen fieten opnomene als artikel, dats saai
 - Hoe denk ik er mee gaan te leven? Zou het in toekomst zo worden gebruikt of anders?
+
+
 ## Conclusie
-Het hangt dus echt af van/voor welke use case je de applicatie wilt gebruiken en welke user scenario's en key features erin moeten zitten. Ook als je het mij zou moeten vragen is er _geen_ goed of slecht. Wèl heb ik een mening over wat netter is; dan gaat mijn mening sterk uit naar ss rendering, omdat je daar niet specifieke DOM elementen moet selecteren. Nee, het rendert gewoon de data in de template en that's it. Verder is het aan jou als developer de vrijheid om te kiezen en daar goed over na te denken. Je project van te voren al technisch uitdenken helpt erg goed, zeg ik uit ervaring. De methode MoSCoW helpt dan daarbij erg om te kijken wat prioriteit heeft. Bovendien kan je ook een extra lijstje erbij maken om een tijdindicatie per taak te geven. Echter moet dit je echt liggen, want het kan ook zoals bij mij, dat wanneer je de tijd-deadline niet haalt, je dan nog meer gaat stressen. Kies verstandig. 😉 
+Het hangt dus echt af van/voor welke use case je de applicatie wilt gebruiken en welke user scenario's en key features erin moeten zitten. Ook als je het mij zou moeten vragen is er _geen_ goed of slecht. Wèl heb ik een mening over wat netter is; dan gaat mijn mening sterk uit naar SS rendering, omdat je daar niet specifieke DOM elementen moet selecteren. Nee, het rendert gewoon de data in de template en that's it. Verder is het aan jou als developer de vrijheid om te kiezen en daar goed over na te denken. Je project van te voren al technisch uitdenken helpt erg goed, zeg ik uit ervaring. De methode MoSCoW helpt dan daarbij erg om te kijken wat prioriteit heeft. Bovendien kan je ook een extra lijstje erbij maken om een tijdindicatie per taak te geven. Echter moet dit je echt liggen, want het kan ook zoals bij mij, dat wanneer je de tijd-deadline niet haalt, je dan nog meer gaat stressen. Kies verstandig. 😉 
 
-Bovendien kan je als je dus kiest voor ss rendering en het bijhouden van data (dit kan ook cs rendering, maar ik noem dit omdat we het over rendering hebben en bij ss rendering heb je data die je gelijk in de template kan renderen.), kan je kiezen uit een paar opties: database, array/object/jSON file op de server of cookies. Ook dit hangt weer van je use case af. Wil je gebruik maken van data die je later ook weer een keer wilt gebruiken, dan zou ik je de database aanraden. Hier kan je alle data in opslaan en makkelijk terugvinden door de methodes die de database voorziet. Voor de array/object/json bestand op de server of cookies is het tijdelijk. Bij het opnieuw runnen van de server worden deze omgevingen leeggehaald. Je kunt dan de data die je erin had gestopt niet meer gebruiken, omdat ze niet meer aanwezig zijn. Echter kan je natuurlijk ook met een cs rendered app data bijhouden op de server en de user met rust laten voor data management. En daar kan je altijd dan nog bepalen of je cs rendering nodig hebt of dat je het gewoon over laat aan de templating engine die data van de server erin rendert.
+Bovendien kan je als je dus kiest voor SS rendering en het bijhouden van data (dit kan ook CS rendering, maar ik noem dit omdat we het over rendering hebben en bij SS rendering heb je data die je gelijk in de template kan renderen.), kan je kiezen uit een paar opties: database, array/object/jSON file op de server of cookies. Ook dit hangt weer van je use case af. Wil je gebruik maken van data die je later ook weer een keer wilt gebruiken, dan zou ik je de database aanraden. Hier kan je alle data in opslaan en makkelijk terugvinden door de methodes die de database voorziet. Voor de array/object/json bestand op de server of cookies is het tijdelijk. Bij het opnieuw runnen van de server worden deze omgevingen leeggehaald. Je kunt dan de data die je erin had gestopt niet meer gebruiken, omdat ze niet meer aanwezig zijn. Echter kan je natuurlijk ook met een CS rendered app data bijhouden op de server en de user met rust laten voor data management. En daar kan je altijd dan nog bepalen of je CS rendering nodig hebt of dat je het gewoon over laat aan de templating engine die data van de server erin rendert.
 
 
-
+^ - mening over datamanagment concluderen nav geschreven tekst.
 - Advies
-
-
-Gebruik voor hele kleine apps gewoon cs render edapp. Voor wat grotere en als je iets wil bijhouden op de server een nodejs server. Daar kan je altijd dan nog bepalen of je cs render nodig hebt of dat je het gewoon over laat aan de templating render vanuit de server.
+- Gebruik voor hele kleine apps gewoon CS render edapp. Voor wat grotere en als je iets wil bijhouden op de server een nodejs server. Daar kan je altijd dan nog bepalen of je CS render nodig hebt of dat je het gewoon over laat aan de templating render vanuit de server.
