@@ -1,13 +1,15 @@
 ###### Ralf | 31 mei 2021
 # Clientside vs Serverside rendering on the frontend (JS)
-Dit is een overeenkmst maar ook verschil tussen CS en SS rendering, but what is better? Or is there eigenlijk een better? Of zijn het two different things with each another approach? Ik zal in dit artikel mijn eigen mening over de verschillen en voordelen nadelen vertellen hierover.
+ClientSide en ServerSide rendering. Welke is nou beter? Of is er geen beter? Of hebben ze alle twee een totaal ander doel? Ik zal in dit artikel mijn eigen mening over de verschillen en voor- en nadelen vertellen .
+
 
 ## Eerste aanraking
 Dit jaar startte ik voor het eerst met het verkennen van SS (ServerSide) rendering. Nee, ik maak een grapje, dit is de tweede keer dat ik met SS rendering werk. Node.js is the server waar ik mee heb gewerkt. Het is een heldere omgeving waar je een SS rendered app van kan maken. Echter snapte ik niet helemaal wat SS was en wat dan ook het verschil was tussen SS en CS (ClientSide) rendering. 
 
-Ik stelde mijzelf dan ook vaak de vraag wanneer er dan CS rendering nodig was. En òf er wel CS rendering nodig was. Want ja, ik had toch een SS rendered app, dus waarom zou ik dan nog CS JavaScript toevoegen? Ik zal proberen in dit artikel mijn visie uit te leggen hierover
+Ik stelde mijzelf dan ook vaak de vraag wanneer er dan CS rendering nodig was. En òf er wel CS rendering nodig was. Want ja, ik had toch een SS rendered app, dus waarom zou ik dan nog CS JavaScript toevoegen? Ik zal proberen in dit artikel mijn visie uit te leggen hierover.
+
 ## Usecase
-Het meest simpele en logische uitleg wat ik jou kan geven is: **_het hangt af van je use-case_**. Je kan namelijk de user een wit scherm willen geven voordat de app geladen is of je geeft de user een scherm dat al is geladen, waar na een paar tellen de data erin wordt gerenderd.
+Het meest simpele en logische uitleg wat ik jou kan geven is: **_het hangt af van je use-case_**. Je kan namelijk de user een wit scherm willen geven voordat de app geladen is of je geeft de user een scherm dat al is geladen, waar na een paar tellen de data erin wordt gerenderd. Hieronder zal ik wat voor- en nadelen uitleggen die jou hopelijk een duidelijker beeld geven wat de verschillen zijn.
 
 ## De Voor- en Nadelen
 ### ServerSide
@@ -46,12 +48,11 @@ De server heeft wat mooie opties, zoals:
 
 De server die ik nu vaak gebruik en waar ik ook goede ervaring, nu al, mee heb is [NodeJS](https://nodejs.org/en/about/) server. In principe is dit een backend functionaliteit, omdat het werkt met requests en responses. Bovendien zijn de resources over plain JS en een server waar meestal dan wel 9 van 10 keer gebruik wordt gemaakt van de NodeJS server. Bij de NodeJS server, maak ik ook vaak gebruik van het Express server framework. Dit is een mooie implementatie waardoor je je app beter kan structureren en je server werkt overzichtelijker met de `app.use(cors())` afkortingen bijvoorbeeld.
 
-<div style=float:right;>
 <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Node.js_logo_2015.svg" width=250px  />
 
 [Bron](https://commons.wikimedia.org/wiki/File:Node.js_logo_2015.svg)
-</div>
 
+#### Werking server
 Hieronder is een goede illustratie die de werking tussen NodeJS, Express, browser, user en de database goed uitlegt:
 <img src="https://i.stack.imgur.com/7o8ED.png" width=600px />
 
@@ -150,12 +151,6 @@ Daarom vind ik het van zelfspreke dat je kiest voor een database die goede docum
 Zo heb ik vaak genoeg gekozen voor de [MongoDB](https://www.mongodb.com/) database. Waarom? Omdat er super veel en goede documentatie over te vinden is en veel mensen het gebruiken. Zo zijn er al een aantal versies gemaakt waarbij alle kinderziektes aan het begin eruit zijn verwerkt. Ook maakt MongoDB gebruik van overzichtelijke [methodes](https://docs.mongodb.com/manual/reference/method/#collection) die je als developer zeer hard nodig hebt. Zelf gebruik sinds een halfjaar [mongoose](https://mongoosejs.com/). Dit is het modellenstructuur van mongoDB, waarbij je de structuur van de data van te voren al kan aangeven. Ik vind dit erg handig om te gebruiken en zo zullen er minder snel problemen komen met de verschillende types van de data keys. Mongoose heeft zelf ook een erg sterke [documentatie](https://mongoosejs.com/docs/guide.html) waar ik vaak genoeg op kijk. In de toekomst ben ik nog niet van plan om over te stappen op een andere database, ook omdat mongodb een erg overzichtelijke UI heeft op het dashboard van de data.
 
 <img src="img/weeklymingle-1/article/mongodb.png" width=900px />
-
-
-
-
-
-
 
 ## Mening
 - Wat vind ik hiervan - data op server
